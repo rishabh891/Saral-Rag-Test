@@ -3,8 +3,6 @@ import "dotenv/config";
 import { serve } from "@hono/node-server";
 import { createNodeWebSocket } from "@hono/node-ws";
 import { events } from "./periskope.js";
-import { getSheetData } from "./helper/sheet.js";
-import { getEmbedding } from "./helper/gemini.js";
 import { initEmbeddings } from "./helper/initEmbeddings.js";
 
 export const app = new Hono();
@@ -23,7 +21,7 @@ app.get(
     await initEmbeddings();
     return {
       onOpen(_, ws) {
-        console.log("🔌 WS client connected");
+        console.log("WS client connected");
 
         listener = (data) => {
           ws.send(JSON.stringify(data));
@@ -33,7 +31,7 @@ app.get(
       },
 
       onClose() {
-        console.log("🔌 WS client disconnected");
+        console.log("WS client disconnected");
         if (listener) {
           events.off("message", listener);
         }
