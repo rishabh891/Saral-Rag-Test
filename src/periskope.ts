@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { PeriskopeApi } from "@periskope/periskope-client";
-import { runTask } from "./task-runner.js";
+import { runPythonAgent } from "./helper/run_python.js";
 
 const client = new PeriskopeApi({
   authToken: process.env.PERISKOPE_API!,
@@ -14,9 +14,17 @@ export function connect() {
   client.on("message.created", async (data: any) => {
     if (
       data?.data?.chat_id === process.env.PERISCOPE_TARGET_CHAT_ID! &&
+      data?.data?.body &&
       !data?.data?.from_me
     ) {
-      await runTask(data);
+      console.log("Question", data?.data?.body);
+      const result = await runPythonAgent(data?.data?.body);
+
+      if (result.answer) {
+        console.log("Answer", result.answer);
+
+        await sendMessage(result.answer, data?.data?.message_id);
+      }
     }
   });
 }

@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+dist
+CVS
+.DS_Store
+.hg
+.lock-wscript
+.svn
+*.swp
+*.log
+*.map
+*.txt
